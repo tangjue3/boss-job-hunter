@@ -1,0 +1,71 @@
+# ============================================
+# 隐私 & 敏感数据 - 绝对不能传 GitHub
+# ============================================
+
+# 个人信息（简历、人设）
+个人信息/
+个人信息.md
+
+# 抓取的真实岗位数据
+data/
+*.db
+*.sqlite
+
+# 配置文件（含 API key、数据库密码）
+backend/config.py
+backend/services/prompts.py
+
+# 投递记录、删除日志
+scripts/delete_log.txt
+scripts/delete_v2.txt
+scripts/delete_*.txt
+Boss搜索关键词指南.txt
+
+# Claude Code 本地配置
+.claude/
+
+# ============================================
+# 依赖与构建产物
+# ============================================
+
+# Node.js
+node_modules/
+web/dist/
+web/.vite/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+.venv/
+venv/
+env/
+
+# ============================================
+# 编辑器 & 系统
+# ============================================
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# 日志
+*.log
+logs/
+
+# 环境变量
+.env
+.env.local
+.env.*.local

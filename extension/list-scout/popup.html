@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+* { box-sizing: border-box; }
+body {
+  width: 320px;
+  padding: 14px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 13px;
+  margin: 0;
+  background: #fafafa;
+}
+h2 { margin: 0 0 12px 0; font-size: 15px; display: flex; align-items: center; gap: 6px; }
+.row { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
+.row label { color: #555; font-size: 12px; }
+.row input[type="number"] { width: 70px; padding: 4px 6px; border: 1px solid #ddd; border-radius: 4px; }
+.btn {
+  display: block; width: 100%;
+  padding: 9px; margin: 6px 0;
+  border: none; border-radius: 6px;
+  font-size: 13px; cursor: pointer; color: white;
+  transition: background 0.15s;
+}
+.btn-primary { background: #4CAF50; }
+.btn-primary:hover:not(:disabled) { background: #45a049; }
+.btn-primary:disabled { background: #aaa; cursor: not-allowed; }
+.btn-download { background: #2196F3; }
+.btn-download:hover:not(:disabled) { background: #1976D2; }
+.btn-download:disabled { background: #cfd8dc; color: #888; cursor: not-allowed; }
+.btn-warn { background: #ff9800; }
+.btn-warn:hover:not(:disabled) { background: #fb8c00; }
+.btn-danger { background: #f44336; }
+.btn-danger:hover:not(:disabled) { background: #d32f2f; }
+.status {
+  margin-top: 10px; padding: 8px 10px;
+  background: #fff; border: 1px solid #eee;
+  border-radius: 4px; font-size: 12px;
+  color: #444; min-height: 36px; line-height: 1.5;
+}
+.status.error { background: #fff0f0; border-color: #fcc; color: #c33; }
+.status.success { background: #f0fff4; border-color: #cfc; color: #2a7; }
+.hint { font-size: 11px; color: #999; margin-top: 6px; line-height: 1.4; }
+.db-stats {
+  margin-top: 8px; padding: 8px 10px;
+  background: #fff8e1; border: 1px solid #ffe082;
+  border-radius: 4px; font-size: 12px; color: #666;
+}
+.db-stats strong { color: #f57c00; }
+</style>
+</head>
+<body>
+<h2>📋 Boss列表抓取器</h2>
+
+<div class="row">
+  <label for="pagesInput">自动翻页:</label>
+  <input type="number" id="pagesInput" value="0" min="0" max="50" />
+  <span style="font-size:11px;color:#999;">页(0=当前页)</span>
+</div>
+
+<button class="btn btn-primary" id="captureBtn">📡 开始抓取（写入数据库）</button>
+<button class="btn btn-download" id="downloadJsonBtn" disabled>📄 下载列表JSON</button>
+<button class="btn btn-warn" id="countBtn">📦 显示已抓数量</button>
+<button class="btn btn-danger" id="clearBtn">🗑️ 清空数据库</button>
+
+<div class="status" id="status">点击"开始抓取"提取列表并存入本地数据库</div>
+<div class="db-stats" id="dbStats" style="display:none;"></div>
+
+<div class="hint">
+  ⚠️ 翻页前请先打开岗位列表页（含 /web/geek/job）<br>
+  ⚠️ 重复抓取会自动去重（按 detailUrl 识别）<br>
+  ⚠️ 数据库存在浏览器本地，清缓存会丢失
+</div>
+
+<script src="popup.js"></script>
+</body>
+</html>

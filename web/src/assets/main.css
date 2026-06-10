@@ -1,0 +1,682 @@
+/* ============================================
+   Apple-style Minimalist Theme
+   ============================================ */
+
+:root {
+  /* macOS system colors - subtle, refined */
+  --bg: #fbfbfd;
+  --bg-elevated: #ffffff;
+  --bg-secondary: #f5f5f7;
+  --bg-tertiary: #fafafa;
+
+  --text-primary: #1d1d1f;
+  --text-secondary: #6e6e73;
+  --text-tertiary: #86868b;
+  --text-quaternary: #d2d2d7;
+
+  --border: #e5e5e7;
+  --border-light: #f0f0f0;
+
+  /* Apple system colors - low saturation, soft */
+  --blue: #0071e3;
+  --blue-light: #e8f1fd;
+  --green: #34c759;
+  --green-light: #e8f7ed;
+  --orange: #ff9500;
+  --orange-light: #fff4e5;
+  --red: #ff3b30;
+  --red-light: #ffeae9;
+  --purple: #af52de;
+  --purple-light: #f4e8fb;
+  --pink: #ff2d55;
+  --teal: #5ac8fa;
+  --indigo: #5856d6;
+  --gray: #8e8e93;
+
+  /* Shadows - layered, very soft */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.03);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.06), 0 1px 4px rgba(0, 0, 0, 0.03);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
+
+  /* Radii - Apple uses generous rounded corners */
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+
+  --transition: 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+* { box-sizing: border-box; }
+html, body, #app {
+  margin: 0; padding: 0;
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================
+   Layout
+   ============================================ */
+.page-wrap {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-main {
+  flex: 1;
+  max-width: 100%;
+  width: 100%;
+  margin: 0 auto;
+  padding: 32px 40px 60px;
+}
+
+/* 较窄内容（阅读类）单独限制 */
+.page-main.narrow {
+  max-width: 1280px;
+}
+
+@media (max-width: 768px) {
+  .page-main { padding: 32px 20px 60px; }
+}
+
+/* ============================================
+   Top Navigation - macOS Finder style
+   ============================================ */
+.top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(251, 251, 253, 0.72);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+
+.top-nav-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.brand-logo {
+  width: 28px; height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #5ac8fa 0%, #007aff 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: white;
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-tabs {
+  display: flex;
+  gap: 4px;
+  flex: 1;
+}
+
+.nav-tab {
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: transparent;
+  border: none;
+  font-size: 14px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition);
+  font-weight: 500;
+  font-family: inherit;
+}
+.nav-tab:hover { background: var(--bg-secondary); color: var(--text-primary); }
+.nav-tab.active {
+  background: var(--text-primary);
+  color: white;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.search-trigger {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--bg-secondary);
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  transition: all var(--transition);
+  border: 1px solid transparent;
+}
+.search-trigger:hover {
+  background: var(--bg-elevated);
+  border-color: var(--border);
+}
+
+.user-avatar {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff9500 0%, #ff2d55 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ============================================
+   Page Header - Apple product page style
+   ============================================ */
+.page-header {
+  margin-bottom: 40px;
+}
+
+.page-eyebrow {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+
+.page-title {
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  margin: 0 0 8px;
+  color: var(--text-primary);
+}
+
+.page-subtitle {
+  font-size: 19px;
+  color: var(--text-secondary);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  max-width: 640px;
+}
+
+@media (max-width: 768px) {
+  .page-title { font-size: 32px; }
+  .page-subtitle { font-size: 17px; }
+}
+
+/* ============================================
+   Cards - Apple style
+   ============================================ */
+.card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  transition: all var(--transition);
+}
+.card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--border);
+}
+
+.card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.card-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0;
+}
+
+.card-subtitle {
+  font-size: 13px;
+  color: var(--text-tertiary);
+  margin: 2px 0 0;
+}
+
+/* ============================================
+   Stat Card - Apple numbers style
+   ============================================ */
+.stat-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 28px 24px;
+  transition: all var(--transition);
+  cursor: default;
+}
+.stat-card:hover {
+  box-shadow: var(--shadow);
+  border-color: var(--border);
+}
+
+.stat-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  margin-bottom: 8px;
+}
+
+.stat-value {
+  font-size: 48px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+  font-feature-settings: "tnum";
+}
+.stat-value.large { font-size: 56px; }
+
+.stat-delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.stat-delta.up { color: var(--green); }
+.stat-delta.down { color: var(--red); }
+
+@media (max-width: 768px) {
+  .stat-value { font-size: 36px; }
+  .stat-value.large { font-size: 42px; }
+}
+
+/* ============================================
+   Chart card - very clean
+   ============================================ */
+.chart-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  transition: all var(--transition);
+}
+.chart-card:hover {
+  box-shadow: var(--shadow);
+}
+
+.chart-title {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  margin: 0 0 4px;
+}
+
+.chart-meta {
+  font-size: 13px;
+  color: var(--text-tertiary);
+  margin: 0 0 20px;
+}
+
+.echarts {
+  width: 100%;
+  height: 280px;
+}
+.echarts-tall { height: 320px; }
+.echarts-short { height: 220px; }
+
+/* ============================================
+   Job list - Apple notes style
+   ============================================ */
+.job-list-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.job-list-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-light);
+  flex-wrap: wrap;
+}
+
+.job-list-toolbar .el-input,
+.job-list-toolbar .el-select {
+  max-width: 240px;
+}
+
+.job-list-toolbar .count-pill {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--text-tertiary);
+  font-feature-settings: "tnum";
+}
+.job-list-toolbar .count-pill strong {
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.job-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.job-table thead th {
+  text-align: left;
+  padding: 12px 20px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: var(--bg-tertiary);
+  border-bottom: 1px solid var(--border-light);
+}
+.job-table tbody tr {
+  border-bottom: 1px solid var(--border-light);
+  cursor: pointer;
+  transition: background var(--transition);
+}
+.job-table tbody tr:hover {
+  background: var(--bg-secondary);
+}
+.job-table tbody tr:last-child {
+  border-bottom: none;
+}
+.job-table td {
+  padding: 14px 20px;
+  color: var(--text-primary);
+  vertical-align: middle;
+}
+.job-table .salary {
+  font-weight: 600;
+  font-feature-settings: "tnum";
+  color: var(--text-primary);
+}
+.job-table .company {
+  color: var(--text-secondary);
+}
+.job-table .location {
+  color: var(--text-tertiary);
+  font-size: 13px;
+}
+.job-table .tags {
+  color: var(--text-tertiary);
+  font-size: 13px;
+}
+.job-table .title-cell {
+  font-weight: 500;
+}
+
+/* ============================================
+   Detail dialog
+   ============================================ */
+.detail-dialog :deep(.el-dialog) {
+  background: var(--bg-elevated) !important;
+  border-radius: var(--radius-xl) !important;
+  box-shadow: var(--shadow-lg) !important;
+  border: none !important;
+  overflow: hidden;
+}
+.detail-dialog :deep(.el-dialog__header) {
+  padding: 20px 28px 12px !important;
+  background: var(--bg-elevated) !important;
+  border-bottom: 1px solid var(--border-light) !important;
+  margin-right: 0 !important;
+}
+.detail-dialog :deep(.el-dialog__body) {
+  padding: 24px 28px 28px !important;
+  background: var(--bg-elevated) !important;
+}
+.detail-dialog :deep(.el-dialog__title) {
+  font-size: 22px !important;
+  font-weight: 600 !important;
+  color: var(--text-primary) !important;
+  letter-spacing: -0.01em;
+}
+.detail-dialog :deep(.el-dialog__headerbtn) {
+  font-size: 20px !important;
+  top: 18px !important;
+  right: 20px !important;
+}
+
+.detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 20px;
+}
+
+.detail-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  background: var(--bg-secondary);
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.detail-meta-pill.salary { background: var(--blue-light); color: var(--blue); font-weight: 600; }
+
+.detail-section {
+  margin: 24px 0;
+}
+.detail-section-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 0 0 10px;
+}
+
+.detail-jd {
+  white-space: pre-wrap;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-primary);
+  background: var(--bg-secondary);
+  padding: 16px 20px;
+  border-radius: var(--radius);
+  max-height: 320px;
+  overflow-y: auto;
+  margin: 0;
+}
+
+.detail-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 24px;
+  background: var(--bg-secondary);
+  padding: 16px 20px;
+  border-radius: var(--radius);
+}
+.detail-info-grid .row {
+  display: flex;
+  gap: 8px;
+  font-size: 14px;
+}
+.detail-info-grid .row .k {
+  color: var(--text-tertiary);
+  min-width: 60px;
+}
+.detail-info-grid .row .v {
+  color: var(--text-primary);
+}
+
+.detail-welfare {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.detail-welfare-tag {
+  padding: 3px 10px;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+/* ============================================
+   Filter bar - Apple search style
+   ============================================ */
+.filter-bar {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+/* ============================================
+   Empty state
+   ============================================ */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-tertiary);
+  font-size: 14px;
+}
+
+/* ============================================
+   Element Plus overrides - light theme
+   ============================================ */
+.el-card, .el-dialog { background: var(--bg-elevated) !important; }
+.el-input__wrapper {
+  background: var(--bg-elevated) !important;
+  box-shadow: 0 0 0 1px var(--border) !important;
+  border-radius: 8px !important;
+  transition: all var(--transition);
+}
+.el-input__wrapper:hover {
+  box-shadow: 0 0 0 1px var(--text-quaternary) !important;
+}
+.el-input__wrapper.is-focus {
+  box-shadow: 0 0 0 2px var(--blue) !important;
+}
+.el-input__inner { color: var(--text-primary) !important; }
+.el-textarea__inner { color: var(--text-primary) !important; }
+.el-select .el-input__wrapper { background: var(--bg-elevated) !important; }
+
+.el-button {
+  border-radius: 8px !important;
+  font-weight: 500 !important;
+  transition: all var(--transition) !important;
+}
+.el-button--primary {
+  background: var(--blue) !important;
+  border-color: var(--blue) !important;
+  color: white !important;
+}
+.el-button--primary:hover {
+  background: #0077ED !important;
+  border-color: #0077ED !important;
+}
+.el-button--default {
+  background: var(--bg-elevated) !important;
+  border-color: var(--border) !important;
+  color: var(--text-primary) !important;
+}
+.el-button--default:hover {
+  background: var(--bg-secondary) !important;
+  border-color: var(--text-quaternary) !important;
+}
+
+.el-tag {
+  border-radius: 6px !important;
+  border: none !important;
+}
+.el-tag--primary { background: var(--blue-light) !important; color: var(--blue) !important; }
+.el-tag--success { background: var(--green-light) !important; color: var(--green) !important; }
+.el-tag--warning { background: var(--orange-light) !important; color: var(--orange) !important; }
+.el-tag--danger { background: var(--red-light) !important; color: var(--red) !important; }
+.el-tag--info { background: var(--bg-secondary) !important; color: var(--text-secondary) !important; }
+
+.el-pagination {
+  padding: 16px 0 !important;
+  justify-content: center;
+}
+.el-pagination .btn-prev, .el-pagination .btn-next,
+.el-pagination .el-pager li {
+  background: transparent !important;
+  color: var(--text-secondary) !important;
+  border-radius: 6px !important;
+}
+.el-pagination .el-pager li.is-active {
+  background: var(--text-primary) !important;
+  color: white !important;
+}
+.el-pagination .btn-prev:hover, .el-pagination .btn-next:hover,
+.el-pagination .el-pager li:hover {
+  color: var(--text-primary) !important;
+}
+
+.el-loading-mask {
+  background-color: rgba(255, 255, 255, 0.7) !important;
+}
+.el-loading-spinner .path {
+  stroke: var(--blue) !important;
+}
+.el-loading-text { color: var(--text-secondary) !important; }
+
+.el-empty__description p { color: var(--text-tertiary) !important; }
+
+/* ============================================
+   Animations
+   ============================================ */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in { animation: fadeIn 0.4s ease-out; }
+.fade-in-stagger > * { animation: fadeIn 0.4s ease-out backwards; }
+.fade-in-stagger > *:nth-child(1) { animation-delay: 0.05s; }
+.fade-in-stagger > *:nth-child(2) { animation-delay: 0.1s; }
+.fade-in-stagger > *:nth-child(3) { animation-delay: 0.15s; }
+.fade-in-stagger > *:nth-child(4) { animation-delay: 0.2s; }
+.fade-in-stagger > *:nth-child(5) { animation-delay: 0.25s; }
+.fade-in-stagger > *:nth-child(6) { animation-delay: 0.3s; }
+.fade-in-stagger > *:nth-child(7) { animation-delay: 0.35s; }
+.fade-in-stagger > *:nth-child(8) { animation-delay: 0.4s; }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--text-quaternary); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gray); }

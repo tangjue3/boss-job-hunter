@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Boss岗位详情抓取器",
+  "version": "1.0.0",
+  "description": "导入列表JSON，逐个抓取详情页JD/公司/福利，支持断点续抓和去重",
+  "permissions": ["activeTab", "scripting"],
+  "host_permissions": ["https://www.zhipin.com/*"],
+  "content_scripts": [{
+    "matches": ["https://www.zhipin.com/*"],
+    "js": ["content.js"],
+    "run_at": "document_idle"
+  }],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}

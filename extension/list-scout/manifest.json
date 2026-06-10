@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Boss岗位列表抓取器",
+  "version": "1.0.0",
+  "description": "抓取Boss直聘岗位列表，存到本地数据库（IndexedDB），支持断点续抓和去重",
+  "permissions": ["activeTab", "scripting"],
+  "host_permissions": ["https://www.zhipin.com/*"],
+  "content_scripts": [{
+    "matches": ["https://www.zhipin.com/*"],
+    "js": ["content.js"],
+    "run_at": "document_idle"
+  }],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}

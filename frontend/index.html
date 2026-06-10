@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🐍 合肥 Python 岗位市场分析</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">🐍</span>
+    <div>
+      <h1>合肥 Python 岗位市场分析</h1>
+      <p class="subtitle" id="lastUpdate">数据加载中...</p>
+    </div>
+  </div>
+  <div class="stats-row" id="topStats">
+    <div class="stat-card"><span class="num" id="statJobs">-</span><span class="lbl">岗位</span></div>
+    <div class="stat-card"><span class="num" id="statCompanies">-</span><span class="lbl">公司</span></div>
+    <div class="stat-card"><span class="num" id="statCities">-</span><span class="lbl">城市</span></div>
+    <div class="stat-card"><span class="num" id="statAvg">-</span><span class="lbl">平均薪资</span></div>
+    <div class="stat-card"><span class="num" id="statDetails">-</span><span class="lbl">详情</span></div>
+  </div>
+</header>
+
+<section class="filters">
+  <input type="text" id="searchInput" placeholder="🔍 搜索岗位/公司..." />
+  <select id="cityFilter"><option value="">所有城市</option></select>
+  <select id="salaryFilter">
+    <option value="">所有薪资</option>
+    <option value="0-10">10K以下</option>
+    <option value="10-15">10-15K</option>
+    <option value="15-20">15-20K</option>
+    <option value="20-25">20-25K</option>
+    <option value="25-30">25-30K</option>
+    <option value="30-40">30-40K</option>
+    <option value="40-50">40K以上</option>
+  </select>
+  <button id="resetBtn" class="btn-secondary">重置</button>
+</section>
+
+<main class="dashboard">
+  <section class="chart-grid">
+    <div class="chart-card">
+      <h3>📊 薪资分布</h3>
+      <div id="chartSalary" class="chart"></div>
+    </div>
+    <div class="chart-card">
+      <h3>📍 城市分布</h3>
+      <div id="chartLocations" class="chart"></div>
+    </div>
+    <div class="chart-card">
+      <h3>🏢 行业分布</h3>
+      <div id="chartIndustries" class="chart"></div>
+    </div>
+    <div class="chart-card">
+      <h3>👥 公司规模</h3>
+      <div id="chartScales" class="chart"></div>
+    </div>
+    <div class="chart-card wide">
+      <h3>🏆 热门招聘公司 Top 20</h3>
+      <div id="chartCompanies" class="chart"></div>
+    </div>
+    <div class="chart-card wide">
+      <h3>💼 技能词频（来自详情JD）</h3>
+      <div id="chartSkills" class="chart"></div>
+    </div>
+    <div class="chart-card">
+      <h3>💰 福利标签</h3>
+      <div id="chartWelfare" class="chart"></div>
+    </div>
+    <div class="chart-card">
+      <h3>🚀 融资阶段</h3>
+      <div id="chartStages" class="chart"></div>
+    </div>
+  </section>
+
+  <section class="jobs-section">
+    <div class="jobs-header">
+      <h3>📋 岗位列表 <span id="jobsCount" class="count-badge">0</span></h3>
+      <div class="pagination" id="pagination"></div>
+    </div>
+    <div class="jobs-list" id="jobsList">
+      <div class="loading">加载中...</div>
+    </div>
+  </section>
+</main>
+
+<!-- 详情弹窗 -->
+<div class="modal-mask" id="modalMask" style="display:none;">
+  <div class="modal">
+    <button class="modal-close" id="modalClose">×</button>
+    <div class="modal-content" id="modalContent">
+      <div class="loading">加载中...</div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <p>📊 数据来自 Boss直聘 | 🛠️ 用 Chrome 扩展抓取 | 💾 MySQL 9.7 本地存储</p>
+</footer>
+
+<script src="js/api.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

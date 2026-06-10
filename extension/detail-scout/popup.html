@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+* { box-sizing: border-box; }
+body {
+  width: 340px;
+  padding: 14px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 13px;
+  margin: 0;
+  background: #fafafa;
+}
+h2 { margin: 0 0 12px 0; font-size: 15px; display: flex; align-items: center; gap: 6px; }
+.row { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
+.row label { color: #555; font-size: 12px; }
+.row input[type="number"] { width: 70px; padding: 4px 6px; border: 1px solid #ddd; border-radius: 4px; }
+.btn {
+  display: block; width: 100%;
+  padding: 9px; margin: 6px 0;
+  border: none; border-radius: 6px;
+  font-size: 13px; cursor: pointer; color: white;
+  transition: background 0.15s;
+}
+.btn-primary { background: #4CAF50; }
+.btn-primary:hover:not(:disabled) { background: #45a049; }
+.btn-primary:disabled { background: #aaa; cursor: not-allowed; }
+.btn-download { background: #2196F3; }
+.btn-download:hover:not(:disabled) { background: #1976D2; }
+.btn-download:disabled { background: #cfd8dc; color: #888; cursor: not-allowed; }
+.btn-warn { background: #ff9800; }
+.btn-warn:hover:not(:disabled) { background: #fb8c00; }
+.btn-warn:disabled { background: #cfd8dc; color: #888; cursor: not-allowed; }
+.btn-danger { background: #f44336; }
+.btn-danger:hover:not(:disabled) { background: #d32f2f; }
+.status {
+  margin-top: 10px; padding: 8px 10px;
+  background: #fff; border: 1px solid #eee;
+  border-radius: 4px; font-size: 12px;
+  color: #444; min-height: 36px; line-height: 1.5;
+}
+.status.error { background: #fff0f0; border-color: #fcc; color: #c33; }
+.status.success { background: #f0fff4; border-color: #cfc; color: #2a7; }
+.hint { font-size: 11px; color: #999; margin-top: 6px; line-height: 1.4; }
+.db-stats {
+  margin-top: 8px; padding: 8px 10px;
+  background: #fff8e1; border: 1px solid #ffe082;
+  border-radius: 4px; font-size: 12px; color: #666;
+}
+.db-stats strong { color: #f57c00; }
+.divider {
+  margin: 12px 0 8px; padding-top: 8px;
+  border-top: 1px dashed #ddd; font-size: 11px; color: #999;
+}
+.file-input { display: none; }
+.file-label {
+  display: block; padding: 9px; margin: 6px 0;
+  background: #9c27b0; color: white; text-align: center;
+  border-radius: 6px; cursor: pointer; font-size: 13px;
+  transition: background 0.15s;
+}
+.file-label:hover { background: #7b1fa2; }
+</style>
+</head>
+<body>
+<h2>🔍 Boss详情抓取器</h2>
+
+<div class="hint">
+  📂 第1步：导入"插件1导出的列表JSON"<br>
+  📡 第2步：设置要抓的详情数量 → 开始抓取<br>
+  💾 第3步：下载完整JSON
+</div>
+
+<div class="divider">📂 导入列表</div>
+<label for="fileInput" class="file-label">📂 选择 boss-list-*.json 文件</label>
+<input type="file" id="fileInput" class="file-input" accept=".json" />
+<div id="importInfo" style="display:none;margin-top:6px;padding:6px 8px;background:#e8f5e9;border-radius:4px;font-size:11px;color:#2e7d32;"></div>
+
+<div class="divider">📡 抓取设置</div>
+<div class="row">
+  <label for="detailsInput">抓取详情:</label>
+  <input type="number" id="detailsInput" value="20" min="1" max="50" />
+  <span style="font-size:11px;color:#999;">个(建议≤30)</span>
+</div>
+<div class="row">
+  <input type="checkbox" id="skipExisting" checked />
+  <label for="skipExisting" style="cursor:pointer;">跳过已抓过的</label>
+  <input type="checkbox" id="safeMode" checked style="margin-left:12px;" />
+  <label for="safeMode" style="cursor:pointer;">🛡️ 安全模式（推荐）</label>
+</div>
+
+<button class="btn btn-primary" id="captureBtn" disabled>📡 开始抓详情</button>
+<button class="btn btn-warn" id="resumeBtn" disabled>▶️ 断点续抓</button>
+<button class="btn btn-download" id="downloadJsonBtn" disabled>📄 下载详情JSON</button>
+<button class="btn" id="countBtn" style="background:#607d8b;">📦 统计</button>
+<button class="btn btn-danger" id="clearBtn">🗑️ 清空数据库</button>
+
+<div class="status" id="status">请先导入列表JSON</div>
+<div class="db-stats" id="dbStats" style="display:none;"></div>
+
+<div class="hint">
+  <div style="background:#fff8e1;border-left:3px solid #ff9800;padding:8px 10px;border-radius:4px;margin-bottom:8px;font-size:11px;line-height:1.6;">
+    🛡️ <strong>反风控提醒</strong><br>
+    • 一次建议 <strong>20-30 个</strong>，最多 50 个<br>
+    • 一天不超过 <strong>100 个</strong>，分批抓<br>
+    • 看到滑块验证 → <strong>立即停止</strong>，手动验证<br>
+    • 出现连续失败 → 自动暂停 5 分钟
+  </div>
+  ⚠️ 抓详情慢（每个3-7秒+休息），安全模式更慢但安全<br>
+  ⚠️ 中途关闭浏览器也没事，下次点"断点续抓"继续<br>
+  ⚠️ 数据库存在浏览器本地，清缓存会丢失
+</div>
+
+<script src="popup.js"></script>
+</body>
+</html>
